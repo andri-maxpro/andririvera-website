@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andri Rivera — Operations, AI, Systems</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="styles/tokens.css?v=5">
+<style>
+  html, body { margin: 0; background: #2C365A; }
+  body { scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  /* Override token defaults so this rewrite is fully opinionated */
+  body { color: #FFFFFF; background: #2C365A; }
+  .btn-book { background: #EEE8DF !important; color: #2C365A !important; border: 0; }
+  .btn-book:hover  { transform: translateY(-2px); background: #EEE8DF !important; color: #2C365A !important; }
+  .btn-book:active { transform: translateY(0);   background: #D8D2C9 !important; }
+  .btn-book:focus-visible { outline: 2px solid #EEE8DF; outline-offset: 4px; }
+
+  input::placeholder { color: rgba(255,255,255,0.35); }
+  input:focus { border-color: #6ECFAC !important; }
+
+  a { transition: opacity 200ms cubic-bezier(0.2,0.6,0.2,1); }
+  nav a:hover { opacity: 0.65; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Netlify Forms detection (hidden) -->
+<form name="intake" data-netlify="true" hidden>
+  <input type="text" name="name" />
+  <input type="email" name="email" />
+  <input type="text" name="business" />
+  <textarea name="problem"></textarea>
+  <textarea name="tried"></textarea>
+  <textarea name="goal"></textarea>
+</form>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="sections/ARMark.jsx"></script>
+<script type="text/babel" src="sections/Book.jsx"></script>
+<script type="text/babel" src="sections/Nav.jsx"></script>
+<script type="text/babel" src="sections/Hero.jsx"></script>
+<script type="text/babel" src="sections/WhatIBuild.jsx"></script>
+<script type="text/babel" src="sections/TheWork.jsx"></script>
+<script type="text/babel" src="sections/Testimonial.jsx"></script>
+<script type="text/babel" src="sections/CTABlock.jsx"></script>
+<script type="text/babel" src="sections/HowItWorks.jsx"></script>
+<script type="text/babel" src="sections/About.jsx"></script>
+<script type="text/babel" src="sections/Intake.jsx"></script>
+<script type="text/babel" src="sections/Footer.jsx"></script>
+
+<script type="text/babel">
+  const useReveal = () => {
+    React.useEffect(() => {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+          } else {
+            e.target.classList.remove('is-in');
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => io.observe(el));
+      return () => io.disconnect();
+    }, []);
+  };
+
+  const App = () => {
+    useReveal();
+    return (
+      <>
+        <Hero />
+        <WhatIBuild />
+        <TheWork />
+        <Testimonial />
+        <CTABlock />
+        <HowItWorks />
+        <About />
+        <Intake />
+        <Footer />
+      </>
+    );
+  };
+  ReactDOM.createRoot(document.getElementById('app')).render(<App />);
+</script>
+</body>
+</html>
